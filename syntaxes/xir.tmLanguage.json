@@ -1,0 +1,113 @@
+{
+  "scopeName": "source.xir",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "name": "string.quoted.double.xir",
+      "begin": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.xir"
+        }
+      },
+      "end": "\"",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.xir"
+        }
+      },
+      "patterns": [
+        {
+          "name": "constant.character.escape.xir",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "meta.processing-instruction.xir",
+      "match": "(\\()\\?(\\s*)([^\\s(){}\\[\\]\"]+)",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.group.begin.xir"
+        },
+        "3": {
+          "name": "keyword.control.processing-instruction.xir"
+        }
+      }
+    },
+    {
+      "name": "meta.document-marker.xir",
+      "match": "(?<=\\()\\."
+    },
+    {
+      "name": "meta.element.name.xir",
+      "match": "(?<=\\()(?![!?])([A-Za-z_][A-Za-z0-9_.-]*)(:)([A-Za-z_][A-Za-z0-9_.-]*)",
+      "captures": {
+        "1": {
+          "name": "entity.name.namespace.xir"
+        },
+        "2": {
+          "name": "punctuation.separator.namespace.xir"
+        },
+        "3": {
+          "name": "entity.name.type.xir"
+        }
+      }
+    },
+    {
+      "name": "entity.name.type.xir",
+      "match": "(?<=\\()(?![!?])[A-Za-z_][A-Za-z0-9_.-]*"
+    },
+    {
+      "name": "meta.qualified-name.xir",
+      "match": "([A-Za-z_][A-Za-z0-9_.-]*)(:)([A-Za-z_][A-Za-z0-9_.-]*)",
+      "captures": {
+        "1": {
+          "name": "entity.name.namespace.xir"
+        },
+        "2": {
+          "name": "punctuation.separator.namespace.xir"
+        },
+        "3": {
+          "name": "variable.other.xir"
+        }
+      }
+    },
+    {
+      "name": "constant.numeric.xir",
+      "match": "\\b[0-9]+\\b"
+    },
+    {
+      "name": "variable.other.xir",
+      "match": "[^\\s(){}\\[\\]\"]+"
+    },
+    {
+      "name": "punctuation.section.group.xir",
+      "match": "[(){}\\[\\]]"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.block.xir",
+      "begin": "\\(\\!",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.begin.xir"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.end.xir"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        }
+      ]
+    }
+  }
+}

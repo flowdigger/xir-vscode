@@ -1,6 +1,8 @@
 # XIR for VS Code
 
-Syntax coloring for XIR files. The extension recognizes `.xir` and `.xir.txt` files and uses VS Code semantic tokens to color element names, namespace prefixes, attribute names and values, map keys, strings, atoms, delimiters, comments, and processing-instruction targets.
+![img.png](img.png)
+
+Syntax coloring for XIR files. The extension recognizes `.xir` and `.xir.txt` files and provides TextMate grammar coloring as a theme-compatible fallback, with VS Code semantic tokens for more context-aware coloring of element names, namespace prefixes, attribute names and values, map keys, strings, atoms, delimiters, comments, and processing-instruction targets.
 
 Color choices depend on the active VS Code theme. Semantic-token coloring follows standard token types; colors may differ from the IntelliJ plugin.
 

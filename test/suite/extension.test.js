@@ -56,4 +56,14 @@ suite("XIR extension", () => {
         assert.ok(tokenTypeIndexes.includes(3), "quoted string uses string token");
         assert.ok(tokenTypeIndexes.includes(7), "delimiters use operator token");
     });
+
+    test("contributes a TextMate grammar for theme fallback coloring", async () => {
+        const extension = vscode.extensions.getExtension("flowdigger.xir-flowdigger");
+        const grammar = extension.packageJSON.contributes.grammars.find(
+            contribution => contribution.language === "xir"
+        );
+        assert.ok(grammar);
+        assert.equal(grammar.scopeName, "source.xir");
+        await fs.access(path.join(extension.extensionPath, grammar.path));
+    });
 });

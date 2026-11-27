@@ -47,6 +47,13 @@
           "*.xir.txt"
         ]
       }
+    ],
+    "grammars": [
+      {
+        "language": "xir",
+        "scopeName": "source.xir",
+        "path": "./syntaxes/xir.tmLanguage.json"
+      }
     ]
   }
 }
