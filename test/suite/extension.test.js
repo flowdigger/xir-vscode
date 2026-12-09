@@ -79,4 +79,43 @@ suite("XIR extension", () => {
         assert.equal(grammar.scopeName, "source.xir");
         await fs.access(path.join(extension.extensionPath, grammar.path));
     });
+
+    test("registers formatting and conversion commands", async () => {
+        const commands = await vscode.commands.getCommands(true);
+        for (const command of [
+            "xir.beautify",
+            "xir.compact",
+            "xir.xmlToXir",
+            "xir.xirToXml",
+            "xir.saveConvertedOutput"
+        ]) {
+            assert.ok(commands.includes(command), command);
+        }
+    });
+
+    test("beautifies and compacts active XIR document", async () => {
+        const document = await vscode.workspace.openTextDocument({
+            language: "xir",
+            content: "(root (child))"
+        });
+        await vscode.window.showTextDocument(document);
+        await vscode.commands.executeCommand("xir.beautify");
+        assert.match(document.getText(), /\n/u);
+        await vscode.commands.executeCommand("xir.compact");
+        assert.doesNotMatch(document.getText(), /\n/u);
+    });
+
+    test("converts saved local files into corresponding output directories", async () => {
+        const sourceDirectory = path.join(tempDirectory, "xml");
+        await fs.mkdir(sourceDirectory, { recursive: true });
+        const sourcePath = path.join(sourceDirectory, "from.xml");
+        await fs.writeFile(sourcePath, "<root><child>value</child></root>");
+        const source = await vscode.workspace.openTextDocument(vscode.Uri.file(sourcePath));
+        await vscode.window.showTextDocument(source);
+        await vscode.commands.executeCommand("xir.xmlToXir");
+        const outputPath = path.join(tempDirectory, "xir", "from.xir");
+        const output = await vscode.workspace.openTextDocument(vscode.Uri.file(outputPath));
+        assert.equal(output.languageId, "xir");
+        assert.match(output.getText(), /\(root/u);
+    });
 });

@@ -2,6 +2,7 @@
 .gitignore
 .vscodeignore
 node_modules/**
+!node_modules/sax/**
 .vscode-test/**
 src/**
 test/**
