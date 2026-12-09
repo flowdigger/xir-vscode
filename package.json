@@ -1,7 +1,7 @@
 {
   "name": "xir-flowdigger",
   "displayName": "XIR",
-  "description": "Syntax coloring for XIR files",
+  "description": "Syntax coloring for XIR 1 files",
   "version": "0.1.0",
   "publisher": "flowdigger",
   "license": "MIT",
@@ -18,7 +18,7 @@
   "main": "./out/extension.js",
   "scripts": {
     "compile": "tsc -p ./",
-    "test:unit": "npm run compile && node --test test/parser.test.js",
+    "test:unit": "npm run compile && node --test test/parser.test.js test/grammar.test.js",
     "test:extension": "npm run compile && node scripts/run-extension-tests.js",
     "test": "npm run test:unit && npm run test:extension",
     "package": "npm run compile && vsce package --out xir-flowdigger-0.1.0.vsix"
@@ -30,7 +30,9 @@
     "@vscode/test-electron": "3.1.0",
     "@vscode/vsce": "4.1.1",
     "mocha": "12.0.3",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.3.2"
   },
   "contributes": {
     "languages": [

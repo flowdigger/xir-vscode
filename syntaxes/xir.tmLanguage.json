@@ -1,113 +1,194 @@
 {
   "scopeName": "source.xir",
   "patterns": [
-    {
-      "include": "#comment"
-    },
-    {
-      "name": "string.quoted.double.xir",
-      "begin": "\"",
-      "beginCaptures": {
-        "0": {
-          "name": "punctuation.definition.string.begin.xir"
-        }
-      },
-      "end": "\"",
-      "endCaptures": {
-        "0": {
-          "name": "punctuation.definition.string.end.xir"
-        }
-      },
-      "patterns": [
-        {
-          "name": "constant.character.escape.xir",
-          "match": "\\\\."
-        }
-      ]
-    },
-    {
-      "name": "meta.processing-instruction.xir",
-      "match": "(\\()\\?(\\s*)([^\\s(){}\\[\\]\"]+)",
-      "captures": {
-        "1": {
-          "name": "punctuation.section.group.begin.xir"
-        },
-        "3": {
-          "name": "keyword.control.processing-instruction.xir"
-        }
-      }
-    },
-    {
-      "name": "meta.document-marker.xir",
-      "match": "(?<=\\()\\."
-    },
-    {
-      "name": "meta.element.name.xir",
-      "match": "(?<=\\()(?![!?])([A-Za-z_][A-Za-z0-9_.-]*)(:)([A-Za-z_][A-Za-z0-9_.-]*)",
-      "captures": {
-        "1": {
-          "name": "entity.name.namespace.xir"
-        },
-        "2": {
-          "name": "punctuation.separator.namespace.xir"
-        },
-        "3": {
-          "name": "entity.name.type.xir"
-        }
-      }
-    },
-    {
-      "name": "entity.name.type.xir",
-      "match": "(?<=\\()(?![!?])[A-Za-z_][A-Za-z0-9_.-]*"
-    },
-    {
-      "name": "meta.qualified-name.xir",
-      "match": "([A-Za-z_][A-Za-z0-9_.-]*)(:)([A-Za-z_][A-Za-z0-9_.-]*)",
-      "captures": {
-        "1": {
-          "name": "entity.name.namespace.xir"
-        },
-        "2": {
-          "name": "punctuation.separator.namespace.xir"
-        },
-        "3": {
-          "name": "variable.other.xir"
-        }
-      }
-    },
-    {
-      "name": "constant.numeric.xir",
-      "match": "\\b[0-9]+\\b"
-    },
-    {
-      "name": "variable.other.xir",
-      "match": "[^\\s(){}\\[\\]\"]+"
-    },
-    {
-      "name": "punctuation.section.group.xir",
-      "match": "[(){}\\[\\]]"
-    }
+    { "include": "#value" }
   ],
   "repository": {
+    "value": {
+      "patterns": [
+        { "include": "#comment" },
+        { "include": "#declaration" },
+        { "include": "#processing-instruction" },
+        { "include": "#element" },
+        { "include": "#map" },
+        { "include": "#array" },
+        { "include": "#string" },
+        { "include": "#single-string" },
+        { "include": "#number" },
+        { "include": "#bare" },
+        { "include": "#delimiter" }
+      ]
+    },
     "comment": {
       "name": "comment.block.xir",
-      "begin": "\\(\\!",
+      "begin": "\\(!",
       "beginCaptures": {
-        "0": {
-          "name": "punctuation.definition.comment.begin.xir"
-        }
+        "0": { "name": "punctuation.definition.comment.begin.xir" }
+      },
+      "end": "(?<!\\\\)(?:\\\\\\\\)*\\)",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.comment.end.xir" }
+      },
+      "patterns": [
+        { "name": "constant.character.escape.xir", "match": "\\\\." }
+      ]
+    },
+    "declaration": {
+      "name": "meta.processing-instruction.xir",
+      "begin": "(\\()(\\?xir)(?=\\s|\\))",
+      "beginCaptures": {
+        "1": { "name": "punctuation.section.group.begin.xir" },
+        "2": { "name": "keyword.control.processing-instruction.xir" }
+      },
+      "end": "(?<!\\\\)(?:\\\\\\\\)*\\)",
+      "endCaptures": {
+        "0": { "name": "punctuation.section.group.end.xir" }
+      },
+      "patterns": [
+        { "include": "#attribute" },
+        { "include": "#value" }
+      ]
+    },
+    "processing-instruction": {
+      "name": "meta.processing-instruction.xir",
+      "begin": "(\\()(\\?[\\p{L}_][\\p{L}\\p{M}\\p{Nd}_.\\x{b7}\\x{203f}\\x{2040}-]*(?::[\\p{L}_][\\p{L}\\p{M}\\p{Nd}_.\\x{b7}\\x{203f}\\x{2040}-]*)?)(?=\\s|\\))",
+      "beginCaptures": {
+        "1": { "name": "punctuation.section.group.begin.xir" },
+        "2": { "name": "keyword.control.processing-instruction.xir" }
+      },
+      "end": "(?<!\\\\)(?:\\\\\\\\)*\\)",
+      "endCaptures": {
+        "0": { "name": "punctuation.section.group.end.xir" }
+      },
+      "patterns": [
+        { "name": "constant.character.escape.xir", "match": "\\\\." }
+      ]
+    },
+    "element": {
+      "name": "meta.element.xir",
+      "begin": "(\\()(?:(\\p{L}[\\p{L}\\p{M}\\p{Nd}_.\\x{b7}\\x{203f}\\x{2040}-]*|_[\\p{L}\\p{M}\\p{Nd}_.\\x{b7}\\x{203f}\\x{2040}-]*)(:)([\\p{L}_][\\p{L}\\p{M}\\p{Nd}_.\\x{b7}\\x{203f}\\x{2040}-]*)|([\\p{L}_][\\p{L}\\p{M}\\p{Nd}_.\\x{b7}\\x{203f}\\x{2040}-]*)|(\\.))(?=\\s|\\))",
+      "beginCaptures": {
+        "1": { "name": "punctuation.section.group.begin.xir" },
+        "2": { "name": "entity.name.namespace.xir" },
+        "3": { "name": "punctuation.separator.namespace.xir" },
+        "4": { "name": "entity.name.type.xir" },
+        "5": { "name": "entity.name.type.xir" },
+        "6": { "name": "entity.name.type.xir" }
       },
       "end": "\\)",
       "endCaptures": {
-        "0": {
-          "name": "punctuation.definition.comment.end.xir"
+        "0": { "name": "punctuation.section.group.end.xir" }
+      },
+      "patterns": [
+        { "include": "#attribute" },
+        {
+          "name": "meta.element-content.xir",
+          "begin": "(?=[^\\s)])(?![\\p{L}_][\\p{L}\\p{M}\\p{Nd}_.\\x{b7}\\x{203f}\\x{2040}-]*(?::[\\p{L}_][\\p{L}\\p{M}\\p{Nd}_.\\x{b7}\\x{203f}\\x{2040}-]*)?=)",
+          "end": "(?=\\))",
+          "patterns": [
+            { "include": "#value" }
+          ]
         }
+      ]
+    },
+    "attribute": {
+      "name": "meta.attribute.xir",
+      "begin": "(?<![^\\s(])(?:([\\p{L}_][\\p{L}\\p{M}\\p{Nd}_.\\x{b7}\\x{203f}\\x{2040}-]*)(:)([\\p{L}_][\\p{L}\\p{M}\\p{Nd}_.\\x{b7}\\x{203f}\\x{2040}-]*)|([\\p{L}_][\\p{L}\\p{M}\\p{Nd}_.\\x{b7}\\x{203f}\\x{2040}-]*))(=)",
+      "beginCaptures": {
+        "1": { "name": "entity.name.namespace.xir" },
+        "2": { "name": "punctuation.separator.namespace.xir" },
+        "3": { "name": "entity.other.attribute-name.xir" },
+        "4": { "name": "entity.other.attribute-name.xir" },
+        "5": { "name": "keyword.operator.association.xir" }
+      },
+      "end": "(?=\\s|[(){}\\[\\]]|$)",
+      "patterns": [
+        { "include": "#string" },
+        { "include": "#single-string" },
+        {
+          "name": "string.unquoted.attribute-value.xir",
+          "match": "(?:\\\\.|[^\\s(){}\\[\\]\"\\\\])+|\\\\$"
+        }
+      ]
+    },
+    "map": {
+      "name": "meta.map.xir",
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": { "name": "punctuation.section.map.begin.xir" }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": { "name": "punctuation.section.map.end.xir" }
       },
       "patterns": [
         {
-          "include": "#comment"
-        }
+          "name": "meta.map-association.xir",
+          "match": "(?<![^\\s{}\\[\\]\"\\)])(?:([\\p{L}_][\\p{L}\\p{M}\\p{Nd}_.\\x{b7}\\x{203f}\\x{2040}-]*)(:)([\\p{L}_][\\p{L}\\p{M}\\p{Nd}_.\\x{b7}\\x{203f}\\x{2040}-]*)|([\\p{L}_][\\p{L}\\p{M}\\p{Nd}_.\\x{b7}\\x{203f}\\x{2040}-]*))(=)",
+          "captures": {
+            "1": { "name": "entity.name.namespace.xir" },
+            "2": { "name": "punctuation.separator.namespace.xir" },
+            "3": { "name": "variable.other.property.xir" },
+            "4": { "name": "variable.other.property.xir" },
+            "5": { "name": "keyword.operator.association.xir" }
+          }
+        },
+        { "include": "#value" }
       ]
+    },
+    "array": {
+      "name": "meta.array.xir",
+      "begin": "\\[",
+      "beginCaptures": {
+        "0": { "name": "punctuation.section.array.begin.xir" }
+      },
+      "end": "\\]",
+      "endCaptures": {
+        "0": { "name": "punctuation.section.array.end.xir" }
+      },
+      "patterns": [
+        { "include": "#value" }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.xir",
+      "begin": "\"",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.string.begin.xir" }
+      },
+      "end": "\"",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.string.end.xir" }
+      },
+      "patterns": [
+        { "name": "constant.character.escape.xir", "match": "\\\\." }
+      ]
+    },
+    "single-string": {
+      "name": "string.quoted.single.xir",
+      "begin": "(?<![^\\s(=])'",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.string.begin.xir" }
+      },
+      "end": "(?<!\\\\)(?:\\\\\\\\)*'",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.string.end.xir" }
+      },
+      "patterns": [
+        { "name": "constant.character.escape.xir", "match": "\\\\." }
+      ]
+    },
+    "number": {
+      "name": "constant.numeric.xir",
+      "match": "(?<![^\\s\\[{=])[+-]?[0-9]+(?:\\.[0-9]+)?(?=[\\s(){}\\[\\]]|$)"
+    },
+    "bare": {
+      "name": "variable.other.xir",
+      "match": "(?:\\\\.|[^\\s(){}\\[\\]\"\\\\])+|\\\\$"
+    },
+    "delimiter": {
+      "name": "punctuation.section.group.xir",
+      "match": "[(){}\\[\\]]"
     }
   }
 }
